@@ -1,0 +1,16 @@
+# Local data, indexes and generated intermediates
+tmp/
+data/raw/
+data/processed/
+indexes/
+models/
+logs/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
