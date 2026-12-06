@@ -140,7 +140,7 @@ def render_pdf(source: str, body_font: str | None, bold_font: str | None) -> Non
             canvas.setFont("BodyCN", 8)
             canvas.setFillColor(muted)
             canvas.drawString(54, height - 31, "数据结构与算法课程项目  /  实时推荐引擎调研")
-            canvas.drawString(54, 30, "调研与实验设计  ·  2026-10-10")
+            canvas.drawString(54, 30, "调研与实验设计  ·  2026-12-06")
             canvas.drawRightString(width - 54, 30, str(doc.page))
         else:
             canvas.setFillColor(teal)
@@ -156,14 +156,14 @@ def render_pdf(source: str, body_font: str | None, bold_font: str | None) -> Non
     story = [Spacer(1, 68), Paragraph("亿级流量<br/>实时推荐引擎", styles["cover"]),
              Paragraph("课程项目调研报告", styles["subtitle"]), Spacer(1, 18),
              Paragraph("从稀疏向量与安全剪枝，到多路召回、分布式 Top-K 和 ANN 检索", styles["subtitle"]),
-             Spacer(1, 42), Paragraph("数据结构与算法课程项目<br/>调研日期：2026年10月10日", styles["body"]),
+             Spacer(1, 42), Paragraph("数据结构与算法课程项目<br/>调研日期：2026年12月6日", styles["body"]),
              Spacer(1, 15), Paragraph("依据戴波2026年3月课程课件，结合原始论文、官方文档与公开数据发布页。", styles["small"]),
              Paragraph("本报告为调研与实验设计；性能数字区分课件目标、理论估算和建议口径，不代表已完成实测。", styles["small"]),
              PageBreak(), Paragraph("阅读导航", styles["h1"])]
     toc = TableOfContents()
     toc.levelStyles = [ParagraphStyle("toc", fontName="BodyCN", fontSize=10.5, leading=23,
                                       textColor=ink, wordWrap="CJK")]
-    story.extend([toc, Spacer(1, 20), Paragraph("建议先阅读第1章把握范围，再读第2章补齐术语；第5–9章对应五个实验阶段，第10–12章用于数据准备、验收和规划。文中引用编号对应第13章。课件页码按原始PDF实际页序计数。", styles["small"])])
+    story.extend([toc, Spacer(1, 20), Paragraph("建议先读第1、2章了解项目和术语，再按顺序阅读五个阶段。最后几章介绍应用、数据、评价和学习顺序。引用编号见参考资料。", styles["small"])])
     # Cover contains the initial metadata. Body starts at the first numbered chapter.
     lines = source[source.index("## 1."):].splitlines()
     i = 0
