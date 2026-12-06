@@ -1,10 +1,10 @@
 {
   "experiment": "stage1_cold_start_content_recall",
-  "run_timestamp_utc": "2026-12-06T14:46:01.859962+00:00",
+  "run_timestamp_utc": "2026-12-06T14:49:56.089421+00:00",
   "environment": {
     "platform": "win32",
     "python": "3.13.12",
-    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "cpu": "AMD Ryzen 7 7800X3D 8-Core Processor",
     "logical_cpus": 16,
     "ram_gb_installed": 47.14638900756836,
     "measurement": "perf_counter; process working set via Windows PSAPI"
@@ -24,23 +24,28 @@
       74999,
       99999
     ],
-    "repeats_per_query_method": 3,
+    "repeats_per_query_method": 7,
     "random_seed": 20261001,
     "storage": "tuple of sorted integer dimension IDs",
     "algorithm_dependencies": "Python standard library only"
   },
   "memory": {
     "before_catalog": {
-      "working_set_mb": 21.546875,
-      "peak_working_set_mb": 21.546875,
-      "private_bytes_mb": 11.6953125
+      "working_set_mb": 21.58984375,
+      "peak_working_set_mb": 21.58984375,
+      "private_bytes_mb": 11.7109375
     },
     "after_catalog": {
-      "working_set_mb": 32.84765625,
-      "peak_working_set_mb": 32.84765625,
-      "private_bytes_mb": 23.08203125
+      "working_set_mb": 32.4609375,
+      "peak_working_set_mb": 32.4609375,
+      "private_bytes_mb": 22.671875
     },
-    "catalog_working_set_delta_mb": 11.30078125,
+    "catalog_working_set_delta_mb": 10.87109375,
+    "after_experiments": {
+      "working_set_mb": 55.63671875,
+      "peak_working_set_mb": 57.7109375,
+      "private_bytes_mb": 45.56640625
+    },
     "limit_mb": 8192
   },
   "correctness_checks": [
@@ -118,12 +123,12 @@
     }
   ],
   "aggregate": {
-    "jaccard_full_sort_median_ms": 251.23409999650903,
-    "jaccard_bounded_heap_median_ms": 189.04310000652913,
-    "cosine_full_sort_median_ms": 262.96710000315215,
-    "cosine_bounded_heap_median_ms": 189.57949998730328,
-    "bounded_heap_speedup_vs_full_sort_jaccard": 1.328977889104823,
-    "bounded_heap_speedup_vs_full_sort_cosine": 1.387107255904588
+    "jaccard_full_sort_median_ms": 244.56169999029953,
+    "jaccard_bounded_heap_median_ms": 186.64120000903495,
+    "cosine_full_sort_median_ms": 262.0694000070216,
+    "cosine_bounded_heap_median_ms": 191.6756999999052,
+    "bounded_heap_speedup_vs_full_sort_jaccard": 1.3103307307200165,
+    "bounded_heap_speedup_vs_full_sort_cosine": 1.3672541694494984
   },
   "query_results": [
     {
@@ -153,8 +158,8 @@
         0.5555555555555556,
         0.5555555555555556
       ],
-      "full_sort_median_ms": 242.3960000014631,
-      "bounded_heap_median_ms": 158.86570001021028
+      "full_sort_median_ms": 222.6628000062192,
+      "bounded_heap_median_ms": 171.40930000459775
     },
     {
       "metric": "jaccard",
@@ -183,8 +188,8 @@
         0.5454545454545454,
         0.5
       ],
-      "full_sort_median_ms": 251.23409999650903,
-      "bounded_heap_median_ms": 200.65729999623727
+      "full_sort_median_ms": 278.5331000050064,
+      "bounded_heap_median_ms": 186.64120000903495
     },
     {
       "metric": "jaccard",
@@ -213,8 +218,8 @@
         0.5454545454545454,
         0.5454545454545454
       ],
-      "full_sort_median_ms": 252.8386999911163,
-      "bounded_heap_median_ms": 189.04310000652913
+      "full_sort_median_ms": 244.56169999029953,
+      "bounded_heap_median_ms": 188.25350000406615
     },
     {
       "metric": "jaccard",
@@ -243,8 +248,8 @@
         0.5,
         0.5
       ],
-      "full_sort_median_ms": 266.5085999906296,
-      "bounded_heap_median_ms": 197.10540000232868
+      "full_sort_median_ms": 258.4567000012612,
+      "bounded_heap_median_ms": 198.3713999943575
     },
     {
       "metric": "jaccard",
@@ -273,8 +278,8 @@
         0.5555555555555556,
         0.5
       ],
-      "full_sort_median_ms": 209.51080000668298,
-      "bounded_heap_median_ms": 161.68019999167882
+      "full_sort_median_ms": 210.94580000499263,
+      "bounded_heap_median_ms": 147.95009999943431
     },
     {
       "metric": "cosine",
@@ -303,8 +308,8 @@
         0.7216878364870323,
         0.7216878364870323
       ],
-      "full_sort_median_ms": 262.96710000315215,
-      "bounded_heap_median_ms": 189.57949998730328
+      "full_sort_median_ms": 249.8883000080241,
+      "bounded_heap_median_ms": 165.57800000009593
     },
     {
       "metric": "cosine",
@@ -333,8 +338,8 @@
         0.7071067811865476,
         0.6804138174397717
       ],
-      "full_sort_median_ms": 297.44700000446755,
-      "bounded_heap_median_ms": 224.0666000143392
+      "full_sort_median_ms": 262.0694000070216,
+      "bounded_heap_median_ms": 191.6756999999052
     },
     {
       "metric": "cosine",
@@ -363,8 +368,8 @@
         0.7071067811865476,
         0.7071067811865476
       ],
-      "full_sort_median_ms": 255.58810000075027,
-      "bounded_heap_median_ms": 188.96549999772105
+      "full_sort_median_ms": 277.9983000073116,
+      "bounded_heap_median_ms": 202.74259999860078
     },
     {
       "metric": "cosine",
@@ -393,8 +398,8 @@
         0.6804138174397717,
         0.6804138174397717
       ],
-      "full_sort_median_ms": 283.9199999871198,
-      "bounded_heap_median_ms": 195.73820001096465
+      "full_sort_median_ms": 262.4930000019958,
+      "bounded_heap_median_ms": 199.91060000029393
     },
     {
       "metric": "cosine",
@@ -423,8 +428,8 @@
         0.7302967433402214,
         0.7071067811865475
       ],
-      "full_sort_median_ms": 226.17429999809247,
-      "bounded_heap_median_ms": 159.35780000290833
+      "full_sort_median_ms": 231.30240000318736,
+      "bounded_heap_median_ms": 149.27819999866188
     }
   ],
   "measurements": [
@@ -433,11 +438,15 @@
       "query_id": 0,
       "method": "full_sort",
       "latency_ms_runs": [
-        253.61499999416992,
-        238.26749999716412,
-        242.3960000014631
+        203.91729999391828,
+        218.18350000830833,
+        224.35650000988971,
+        222.6628000062192,
+        219.17730000859592,
+        224.91000000445638,
+        238.24079999758396
       ],
-      "median_latency_ms": 242.3960000014631,
+      "median_latency_ms": 222.6628000062192,
       "exact_top_k_match": true,
       "recall_at_10": 1.0
     },
@@ -446,11 +455,15 @@
       "query_id": 0,
       "method": "bounded_heap",
       "latency_ms_runs": [
-        158.14629998931196,
-        160.10199999436736,
-        158.86570001021028
+        164.5408999902429,
+        168.00900000089314,
+        165.77979999419767,
+        171.40930000459775,
+        180.01450000156183,
+        185.3731000010157,
+        194.56000000354834
       ],
-      "median_latency_ms": 158.86570001021028,
+      "median_latency_ms": 171.40930000459775,
       "exact_top_k_match": true,
       "recall_at_10": 1.0
     },
@@ -459,11 +472,15 @@
       "query_id": 25000,
       "method": "full_sort",
       "latency_ms_runs": [
-        246.5100999979768,
-        251.23409999650903,
-        260.43310000386555
+        263.96150000800844,
+        286.9808999967063,
+        278.5331000050064,
+        313.2627000013599,
+        291.734099999303,
+        255.01280000025872,
+        256.83139999455307
       ],
-      "median_latency_ms": 251.23409999650903,
+      "median_latency_ms": 278.5331000050064,
       "exact_top_k_match": true,
       "recall_at_10": 1.0
     },
@@ -472,11 +489,15 @@
       "query_id": 25000,
       "method": "bounded_heap",
       "latency_ms_runs": [
-        200.65729999623727,
-        196.03639999695588,
-        206.2835999968229
+        186.49330000334885,
+        186.64120000903495,
+        183.9485000091372,
+        187.34479999693576,
+        189.04729999485426,
+        187.92250000115018,
+        186.3485999929253
       ],
-      "median_latency_ms": 200.65729999623727,
+      "median_latency_ms": 186.64120000903495,
       "exact_top_k_match": true,
       "recall_at_10": 1.0
     },
@@ -485,11 +506,15 @@
       "query_id": 50000,
       "method": "full_sort",
       "latency_ms_runs": [
-        252.8386999911163,
-        257.7410000085365,
-        246.27000000327826
+        247.9172000021208,
+        288.10439999506343,
+        244.56169999029953,
+        242.66540000098757,
+        239.96740000438876,
+        243.25889999454375,
+        258.10429999546614
       ],
-      "median_latency_ms": 252.8386999911163,
+      "median_latency_ms": 244.56169999029953,
       "exact_top_k_match": true,
       "recall_at_10": 1.0
     },
@@ -498,11 +523,15 @@
       "query_id": 50000,
       "method": "bounded_heap",
       "latency_ms_runs": [
-        189.04310000652913,
-        197.49330000195187,
-        188.24139999924228
+        186.7740000016056,
+        188.25350000406615,
+        190.99149999965448,
+        186.3926999940304,
+        189.47399999888148,
+        193.38640000205487,
+        187.49369999568444
       ],
-      "median_latency_ms": 189.04310000652913,
+      "median_latency_ms": 188.25350000406615,
       "exact_top_k_match": true,
       "recall_at_10": 1.0
     },
@@ -511,11 +540,15 @@
       "query_id": 74999,
       "method": "full_sort",
       "latency_ms_runs": [
-        264.39149999350775,
-        266.5085999906296,
-        270.74889998766594
+        258.7751999963075,
+        258.4567000012612,
+        267.0771999983117,
+        256.92159999744035,
+        253.92570000258274,
+        248.72089999553282,
+        274.0460000059102
       ],
-      "median_latency_ms": 266.5085999906296,
+      "median_latency_ms": 258.4567000012612,
       "exact_top_k_match": true,
       "recall_at_10": 1.0
     },
@@ -524,11 +557,15 @@
       "query_id": 74999,
       "method": "bounded_heap",
       "latency_ms_runs": [
-        197.10540000232868,
-        194.64259999222122,
-        205.29879999230616
+        198.3713999943575,
+        202.79379999556113,
+        207.93459999549668,
+        205.05489999777637,
+        196.7370999918785,
+        194.08909999765456,
+        193.55029999860562
       ],
-      "median_latency_ms": 197.10540000232868,
+      "median_latency_ms": 198.3713999943575,
       "exact_top_k_match": true,
       "recall_at_10": 1.0
     },
@@ -537,11 +574,15 @@
       "query_id": 99999,
       "method": "full_sort",
       "latency_ms_runs": [
-        209.51080000668298,
-        198.5599000036018,
-        212.27320001344196
+        229.42360000160988,
+        210.94580000499263,
+        212.40049999323674,
+        203.43890000367537,
+        223.29069999977946,
+        205.68999998795334,
+        202.85050000529736
       ],
-      "median_latency_ms": 209.51080000668298,
+      "median_latency_ms": 210.94580000499263,
       "exact_top_k_match": true,
       "recall_at_10": 1.0
     },
@@ -550,11 +591,15 @@
       "query_id": 99999,
       "method": "bounded_heap",
       "latency_ms_runs": [
-        161.68019999167882,
-        161.9247000053292,
-        153.31000000878703
+        143.52599999983795,
+        145.87269999901764,
+        148.0850000079954,
+        144.7279999993043,
+        147.95009999943431,
+        149.77279999584425,
+        149.53209999657702
       ],
-      "median_latency_ms": 161.68019999167882,
+      "median_latency_ms": 147.95009999943431,
       "exact_top_k_match": true,
       "recall_at_10": 1.0
     },
@@ -563,11 +608,15 @@
       "query_id": 0,
       "method": "full_sort",
       "latency_ms_runs": [
-        262.96710000315215,
-        263.7889999896288,
-        257.1363000024576
+        249.99729999399278,
+        242.32829999527894,
+        248.1165999924997,
+        280.1342000020668,
+        288.72060000139754,
+        249.8883000080241,
+        236.4977999968687
       ],
-      "median_latency_ms": 262.96710000315215,
+      "median_latency_ms": 249.8883000080241,
       "exact_top_k_match": true,
       "recall_at_10": 1.0
     },
@@ -576,11 +625,15 @@
       "query_id": 0,
       "method": "bounded_heap",
       "latency_ms_runs": [
-        175.96079999930225,
-        189.57949998730328,
-        198.003699988476
+        167.00549999950454,
+        179.11999998614192,
+        164.06760000973009,
+        165.57800000009593,
+        168.61360000621062,
+        164.60429999278858,
+        163.1857000029413
       ],
-      "median_latency_ms": 189.57949998730328,
+      "median_latency_ms": 165.57800000009593,
       "exact_top_k_match": true,
       "recall_at_10": 1.0
     },
@@ -589,11 +642,15 @@
       "query_id": 25000,
       "method": "full_sort",
       "latency_ms_runs": [
-        297.44700000446755,
-        294.386100009433,
-        316.1656000011135
+        303.24589999509044,
+        290.76390000409447,
+        268.003499993938,
+        262.0694000070216,
+        260.4241000080947,
+        261.9498999993084,
+        257.50400000833906
       ],
-      "median_latency_ms": 297.44700000446755,
+      "median_latency_ms": 262.0694000070216,
       "exact_top_k_match": true,
       "recall_at_10": 1.0
     },
@@ -602,11 +659,15 @@
       "query_id": 25000,
       "method": "bounded_heap",
       "latency_ms_runs": [
-        223.5250000085216,
-        226.02820000611246,
-        224.0666000143392
+        190.23020000895485,
+        197.27259999490343,
+        190.66510000266135,
+        192.96899999608286,
+        192.21459999971557,
+        191.61069999972824,
+        191.6756999999052
       ],
-      "median_latency_ms": 224.0666000143392,
+      "median_latency_ms": 191.6756999999052,
       "exact_top_k_match": true,
       "recall_at_10": 1.0
     },
@@ -615,11 +676,15 @@
       "query_id": 50000,
       "method": "full_sort",
       "latency_ms_runs": [
-        301.8595999892568,
-        255.58810000075027,
-        238.22670000663493
+        277.9983000073116,
+        283.33060001023114,
+        302.9238000017358,
+        283.70250000443775,
+        277.62799999618437,
+        262.8524000028847,
+        247.94309999560937
       ],
-      "median_latency_ms": 255.58810000075027,
+      "median_latency_ms": 277.9983000073116,
       "exact_top_k_match": true,
       "recall_at_10": 1.0
     },
@@ -628,11 +693,15 @@
       "query_id": 50000,
       "method": "bounded_heap",
       "latency_ms_runs": [
-        183.94509999779984,
-        188.96549999772105,
-        189.98719999217428
+        185.13209999946412,
+        184.91110000468325,
+        207.13429999887012,
+        207.43159999256022,
+        202.74259999860078,
+        198.32599999790546,
+        203.08639999711886
       ],
-      "median_latency_ms": 188.96549999772105,
+      "median_latency_ms": 202.74259999860078,
       "exact_top_k_match": true,
       "recall_at_10": 1.0
     },
@@ -641,11 +710,15 @@
       "query_id": 74999,
       "method": "full_sort",
       "latency_ms_runs": [
-        285.2238999912515,
-        282.9968000005465,
-        283.9199999871198
+        289.2371999914758,
+        262.4930000019958,
+        259.1099999990547,
+        272.3946999904001,
+        278.7365999975009,
+        261.50970000890084,
+        259.0624000004027
       ],
-      "median_latency_ms": 283.9199999871198,
+      "median_latency_ms": 262.4930000019958,
       "exact_top_k_match": true,
       "recall_at_10": 1.0
     },
@@ -654,11 +727,15 @@
       "query_id": 74999,
       "method": "bounded_heap",
       "latency_ms_runs": [
-        193.5920999967493,
-        199.5193000038853,
-        195.73820001096465
+        199.91060000029393,
+        194.31569999142084,
+        195.9260000003269,
+        197.43560001370497,
+        219.80059999623336,
+        214.65219999663532,
+        220.92599999450613
       ],
-      "median_latency_ms": 195.73820001096465,
+      "median_latency_ms": 199.91060000029393,
       "exact_top_k_match": true,
       "recall_at_10": 1.0
     },
@@ -667,11 +744,15 @@
       "query_id": 99999,
       "method": "full_sort",
       "latency_ms_runs": [
-        230.4230000008829,
-        216.85689999139868,
-        226.17429999809247
+        293.5963000054471,
+        263.2977000030223,
+        237.909600007697,
+        231.30240000318736,
+        211.2563999980921,
+        208.70809999178164,
+        219.64360000856686
       ],
-      "median_latency_ms": 226.17429999809247,
+      "median_latency_ms": 231.30240000318736,
       "exact_top_k_match": true,
       "recall_at_10": 1.0
     },
@@ -680,11 +761,15 @@
       "query_id": 99999,
       "method": "bounded_heap",
       "latency_ms_runs": [
-        159.44560000207275,
-        159.35780000290833,
-        153.71289999166038
+        148.11270000063814,
+        149.27819999866188,
+        149.71140000852756,
+        150.2959999925224,
+        148.62589999393094,
+        152.6570999994874,
+        147.62679999694228
       ],
-      "median_latency_ms": 159.35780000290833,
+      "median_latency_ms": 149.27819999866188,
       "exact_top_k_match": true,
       "recall_at_10": 1.0
     }

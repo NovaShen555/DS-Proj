@@ -16,6 +16,7 @@ import random
 import statistics
 import sys
 import time
+import winreg
 from ctypes import wintypes
 from datetime import datetime, timezone
 from pathlib import Path
@@ -41,6 +42,15 @@ class MEMORYSTATUSEX(ctypes.Structure):
                 ("ullTotalPageFile", ctypes.c_ulonglong), ("ullAvailPageFile", ctypes.c_ulonglong),
                 ("ullTotalVirtual", ctypes.c_ulonglong), ("ullAvailVirtual", ctypes.c_ulonglong),
                 ("ullAvailExtendedVirtual", ctypes.c_ulonglong)]
+
+
+def cpu_model() -> str:
+    try:
+        with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE,
+                            r"HARDWARE\DESCRIPTION\System\CentralProcessor\0") as key:
+            return str(winreg.QueryValueEx(key, "ProcessorNameString")[0]).strip()
+    except OSError:
+        return platform.processor() or "Unknown CPU"
 
 
 def installed_ram_gb() -> float:
@@ -207,6 +217,7 @@ def main() -> None:
                 metric_row[method + "_median_ms"] = row["median_latency_ms"]
             query_summaries.append(metric_row)
 
+    memory_after_experiments = process_memory_mb()
     medians = {}
     for metric in ("jaccard", "cosine"):
         for method in ("full_sort", "bounded_heap"):
@@ -222,7 +233,7 @@ def main() -> None:
         "experiment": "stage1_cold_start_content_recall",
         "run_timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "environment": {"platform": sys.platform, "python": sys.version.split()[0],
-                        "cpu": platform.processor(), "logical_cpus": os.cpu_count(),
+                        "cpu": cpu_model(), "logical_cpus": os.cpu_count(),
                         "ram_gb_installed": installed_ram_gb(),
                         "measurement": "perf_counter; process working set via Windows PSAPI"},
         "configuration": {"items": args.items, "dimensions": args.dimensions,
@@ -233,7 +244,7 @@ def main() -> None:
                            "algorithm_dependencies": "Python standard library only"},
         "memory": {"before_catalog": memory_before, "after_catalog": memory_after,
                    "catalog_working_set_delta_mb": memory_after["working_set_mb"] - memory_before["working_set_mb"],
-                   "limit_mb": 8192},
+                   "after_experiments": memory_after_experiments, "limit_mb": 8192},
         "correctness_checks": checks,
         "aggregate": medians,
         "query_results": query_summaries,
