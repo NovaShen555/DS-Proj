@@ -1,0 +1,692 @@
+{
+  "experiment": "stage1_cold_start_content_recall",
+  "run_timestamp_utc": "2026-12-06T14:46:01.859962+00:00",
+  "environment": {
+    "platform": "win32",
+    "python": "3.13.12",
+    "cpu": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "logical_cpus": 16,
+    "ram_gb_installed": 47.14638900756836,
+    "measurement": "perf_counter; process working set via Windows PSAPI"
+  },
+  "configuration": {
+    "items": 100000,
+    "dimensions": 50,
+    "nnz_min": 5,
+    "nnz_max": 10,
+    "nnz_mean": 7.49076,
+    "density_mean": 0.1498152,
+    "k": 10,
+    "queries": [
+      0,
+      25000,
+      50000,
+      74999,
+      99999
+    ],
+    "repeats_per_query_method": 3,
+    "random_seed": 20261001,
+    "storage": "tuple of sorted integer dimension IDs",
+    "algorithm_dependencies": "Python standard library only"
+  },
+  "memory": {
+    "before_catalog": {
+      "working_set_mb": 21.546875,
+      "peak_working_set_mb": 21.546875,
+      "private_bytes_mb": 11.6953125
+    },
+    "after_catalog": {
+      "working_set_mb": 32.84765625,
+      "peak_working_set_mb": 32.84765625,
+      "private_bytes_mb": 23.08203125
+    },
+    "catalog_working_set_delta_mb": 11.30078125,
+    "limit_mb": 8192
+  },
+  "correctness_checks": [
+    {
+      "case": "known overlap",
+      "jaccard": 0.5,
+      "cosine": 0.6666666666666666,
+      "passed": true
+    },
+    {
+      "case": "disjoint vectors",
+      "jaccard": 0.0,
+      "cosine": 0.0,
+      "passed": true
+    },
+    {
+      "case": "zero vector",
+      "jaccard": 0.0,
+      "cosine": 0.0,
+      "passed": true
+    },
+    {
+      "case": "self exclusion and stable ties",
+      "top_k": [
+        [
+          1,
+          1.0
+        ],
+        [
+          5,
+          1.0
+        ],
+        [
+          2,
+          0.3333333333333333
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "case": "heap equals full sort (jaccard)",
+      "top_k": [
+        [
+          1,
+          1.0
+        ],
+        [
+          5,
+          1.0
+        ],
+        [
+          2,
+          0.3333333333333333
+        ]
+      ],
+      "passed": true
+    },
+    {
+      "case": "heap equals full sort (cosine)",
+      "top_k": [
+        [
+          1,
+          1.0
+        ],
+        [
+          5,
+          1.0
+        ],
+        [
+          2,
+          0.5
+        ]
+      ],
+      "passed": true
+    }
+  ],
+  "aggregate": {
+    "jaccard_full_sort_median_ms": 251.23409999650903,
+    "jaccard_bounded_heap_median_ms": 189.04310000652913,
+    "cosine_full_sort_median_ms": 262.96710000315215,
+    "cosine_bounded_heap_median_ms": 189.57949998730328,
+    "bounded_heap_speedup_vs_full_sort_jaccard": 1.328977889104823,
+    "bounded_heap_speedup_vs_full_sort_cosine": 1.387107255904588
+  },
+  "query_results": [
+    {
+      "metric": "jaccard",
+      "query_id": 0,
+      "top_k_ids": [
+        27455,
+        22068,
+        39192,
+        65957,
+        67630,
+        5763,
+        21844,
+        28696,
+        41245,
+        62881
+      ],
+      "top_k_scores": [
+        0.625,
+        0.5714285714285714,
+        0.5714285714285714,
+        0.5714285714285714,
+        0.5714285714285714,
+        0.5555555555555556,
+        0.5555555555555556,
+        0.5555555555555556,
+        0.5555555555555556,
+        0.5555555555555556
+      ],
+      "full_sort_median_ms": 242.3960000014631,
+      "bounded_heap_median_ms": 158.86570001021028
+    },
+    {
+      "metric": "jaccard",
+      "query_id": 25000,
+      "top_k_ids": [
+        51823,
+        78932,
+        91151,
+        5572,
+        47001,
+        53870,
+        54945,
+        65537,
+        97294,
+        939
+      ],
+      "top_k_scores": [
+        0.5833333333333334,
+        0.5555555555555556,
+        0.5555555555555556,
+        0.5454545454545454,
+        0.5454545454545454,
+        0.5454545454545454,
+        0.5454545454545454,
+        0.5454545454545454,
+        0.5454545454545454,
+        0.5
+      ],
+      "full_sort_median_ms": 251.23409999650903,
+      "bounded_heap_median_ms": 200.65729999623727
+    },
+    {
+      "metric": "jaccard",
+      "query_id": 50000,
+      "top_k_ids": [
+        80542,
+        34640,
+        51923,
+        55236,
+        58182,
+        64934,
+        36235,
+        53025,
+        54250,
+        64441
+      ],
+      "top_k_scores": [
+        0.625,
+        0.5555555555555556,
+        0.5555555555555556,
+        0.5555555555555556,
+        0.5555555555555556,
+        0.5555555555555556,
+        0.5454545454545454,
+        0.5454545454545454,
+        0.5454545454545454,
+        0.5454545454545454
+      ],
+      "full_sort_median_ms": 252.8386999911163,
+      "bounded_heap_median_ms": 189.04310000652913
+    },
+    {
+      "metric": "jaccard",
+      "query_id": 74999,
+      "top_k_ids": [
+        95691,
+        17972,
+        19946,
+        22196,
+        24832,
+        39051,
+        42980,
+        45244,
+        51142,
+        52758
+      ],
+      "top_k_scores": [
+        0.5454545454545454,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5,
+        0.5
+      ],
+      "full_sort_median_ms": 266.5085999906296,
+      "bounded_heap_median_ms": 197.10540000232868
+    },
+    {
+      "metric": "jaccard",
+      "query_id": 99999,
+      "top_k_ids": [
+        64963,
+        16741,
+        21058,
+        64857,
+        17,
+        22690,
+        31849,
+        81317,
+        32060,
+        247
+      ],
+      "top_k_scores": [
+        0.7142857142857143,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.5714285714285714,
+        0.5714285714285714,
+        0.5714285714285714,
+        0.5714285714285714,
+        0.5555555555555556,
+        0.5
+      ],
+      "full_sort_median_ms": 209.51080000668298,
+      "bounded_heap_median_ms": 161.68019999167882
+    },
+    {
+      "metric": "cosine",
+      "query_id": 0,
+      "top_k_ids": [
+        27455,
+        22068,
+        39192,
+        65957,
+        67630,
+        5763,
+        21844,
+        28696,
+        41245,
+        62881
+      ],
+      "top_k_scores": [
+        0.7715167498104595,
+        0.7302967433402214,
+        0.7302967433402214,
+        0.7302967433402214,
+        0.7302967433402214,
+        0.7216878364870323,
+        0.7216878364870323,
+        0.7216878364870323,
+        0.7216878364870323,
+        0.7216878364870323
+      ],
+      "full_sort_median_ms": 262.96710000315215,
+      "bounded_heap_median_ms": 189.57949998730328
+    },
+    {
+      "metric": "cosine",
+      "query_id": 25000,
+      "top_k_ids": [
+        78932,
+        91151,
+        51823,
+        5572,
+        47001,
+        53870,
+        54945,
+        65537,
+        97294,
+        7670
+      ],
+      "top_k_scores": [
+        0.7453559924999299,
+        0.7453559924999299,
+        0.7378647873726218,
+        0.7071067811865476,
+        0.7071067811865476,
+        0.7071067811865476,
+        0.7071067811865476,
+        0.7071067811865476,
+        0.7071067811865476,
+        0.6804138174397717
+      ],
+      "full_sort_median_ms": 297.44700000446755,
+      "bounded_heap_median_ms": 224.0666000143392
+    },
+    {
+      "metric": "cosine",
+      "query_id": 50000,
+      "top_k_ids": [
+        80542,
+        34640,
+        51923,
+        55236,
+        58182,
+        64934,
+        36235,
+        53025,
+        54250,
+        64441
+      ],
+      "top_k_scores": [
+        0.7905694150420948,
+        0.7216878364870323,
+        0.7216878364870323,
+        0.7216878364870323,
+        0.7216878364870323,
+        0.7216878364870323,
+        0.7071067811865476,
+        0.7071067811865476,
+        0.7071067811865476,
+        0.7071067811865476
+      ],
+      "full_sort_median_ms": 255.58810000075027,
+      "bounded_heap_median_ms": 188.96549999772105
+    },
+    {
+      "metric": "cosine",
+      "query_id": 74999,
+      "top_k_ids": [
+        95691,
+        22196,
+        39051,
+        42980,
+        51142,
+        52758,
+        77581,
+        80671,
+        82404,
+        89755
+      ],
+      "top_k_scores": [
+        0.7071067811865476,
+        0.6804138174397717,
+        0.6804138174397717,
+        0.6804138174397717,
+        0.6804138174397717,
+        0.6804138174397717,
+        0.6804138174397717,
+        0.6804138174397717,
+        0.6804138174397717,
+        0.6804138174397717
+      ],
+      "full_sort_median_ms": 283.9199999871198,
+      "bounded_heap_median_ms": 195.73820001096465
+    },
+    {
+      "metric": "cosine",
+      "query_id": 99999,
+      "top_k_ids": [
+        64963,
+        16741,
+        21058,
+        64857,
+        32060,
+        17,
+        22690,
+        31849,
+        81317,
+        247
+      ],
+      "top_k_scores": [
+        0.8451542547285166,
+        0.8,
+        0.8,
+        0.8,
+        0.7453559924999299,
+        0.7302967433402214,
+        0.7302967433402214,
+        0.7302967433402214,
+        0.7302967433402214,
+        0.7071067811865475
+      ],
+      "full_sort_median_ms": 226.17429999809247,
+      "bounded_heap_median_ms": 159.35780000290833
+    }
+  ],
+  "measurements": [
+    {
+      "metric": "jaccard",
+      "query_id": 0,
+      "method": "full_sort",
+      "latency_ms_runs": [
+        253.61499999416992,
+        238.26749999716412,
+        242.3960000014631
+      ],
+      "median_latency_ms": 242.3960000014631,
+      "exact_top_k_match": true,
+      "recall_at_10": 1.0
+    },
+    {
+      "metric": "jaccard",
+      "query_id": 0,
+      "method": "bounded_heap",
+      "latency_ms_runs": [
+        158.14629998931196,
+        160.10199999436736,
+        158.86570001021028
+      ],
+      "median_latency_ms": 158.86570001021028,
+      "exact_top_k_match": true,
+      "recall_at_10": 1.0
+    },
+    {
+      "metric": "jaccard",
+      "query_id": 25000,
+      "method": "full_sort",
+      "latency_ms_runs": [
+        246.5100999979768,
+        251.23409999650903,
+        260.43310000386555
+      ],
+      "median_latency_ms": 251.23409999650903,
+      "exact_top_k_match": true,
+      "recall_at_10": 1.0
+    },
+    {
+      "metric": "jaccard",
+      "query_id": 25000,
+      "method": "bounded_heap",
+      "latency_ms_runs": [
+        200.65729999623727,
+        196.03639999695588,
+        206.2835999968229
+      ],
+      "median_latency_ms": 200.65729999623727,
+      "exact_top_k_match": true,
+      "recall_at_10": 1.0
+    },
+    {
+      "metric": "jaccard",
+      "query_id": 50000,
+      "method": "full_sort",
+      "latency_ms_runs": [
+        252.8386999911163,
+        257.7410000085365,
+        246.27000000327826
+      ],
+      "median_latency_ms": 252.8386999911163,
+      "exact_top_k_match": true,
+      "recall_at_10": 1.0
+    },
+    {
+      "metric": "jaccard",
+      "query_id": 50000,
+      "method": "bounded_heap",
+      "latency_ms_runs": [
+        189.04310000652913,
+        197.49330000195187,
+        188.24139999924228
+      ],
+      "median_latency_ms": 189.04310000652913,
+      "exact_top_k_match": true,
+      "recall_at_10": 1.0
+    },
+    {
+      "metric": "jaccard",
+      "query_id": 74999,
+      "method": "full_sort",
+      "latency_ms_runs": [
+        264.39149999350775,
+        266.5085999906296,
+        270.74889998766594
+      ],
+      "median_latency_ms": 266.5085999906296,
+      "exact_top_k_match": true,
+      "recall_at_10": 1.0
+    },
+    {
+      "metric": "jaccard",
+      "query_id": 74999,
+      "method": "bounded_heap",
+      "latency_ms_runs": [
+        197.10540000232868,
+        194.64259999222122,
+        205.29879999230616
+      ],
+      "median_latency_ms": 197.10540000232868,
+      "exact_top_k_match": true,
+      "recall_at_10": 1.0
+    },
+    {
+      "metric": "jaccard",
+      "query_id": 99999,
+      "method": "full_sort",
+      "latency_ms_runs": [
+        209.51080000668298,
+        198.5599000036018,
+        212.27320001344196
+      ],
+      "median_latency_ms": 209.51080000668298,
+      "exact_top_k_match": true,
+      "recall_at_10": 1.0
+    },
+    {
+      "metric": "jaccard",
+      "query_id": 99999,
+      "method": "bounded_heap",
+      "latency_ms_runs": [
+        161.68019999167882,
+        161.9247000053292,
+        153.31000000878703
+      ],
+      "median_latency_ms": 161.68019999167882,
+      "exact_top_k_match": true,
+      "recall_at_10": 1.0
+    },
+    {
+      "metric": "cosine",
+      "query_id": 0,
+      "method": "full_sort",
+      "latency_ms_runs": [
+        262.96710000315215,
+        263.7889999896288,
+        257.1363000024576
+      ],
+      "median_latency_ms": 262.96710000315215,
+      "exact_top_k_match": true,
+      "recall_at_10": 1.0
+    },
+    {
+      "metric": "cosine",
+      "query_id": 0,
+      "method": "bounded_heap",
+      "latency_ms_runs": [
+        175.96079999930225,
+        189.57949998730328,
+        198.003699988476
+      ],
+      "median_latency_ms": 189.57949998730328,
+      "exact_top_k_match": true,
+      "recall_at_10": 1.0
+    },
+    {
+      "metric": "cosine",
+      "query_id": 25000,
+      "method": "full_sort",
+      "latency_ms_runs": [
+        297.44700000446755,
+        294.386100009433,
+        316.1656000011135
+      ],
+      "median_latency_ms": 297.44700000446755,
+      "exact_top_k_match": true,
+      "recall_at_10": 1.0
+    },
+    {
+      "metric": "cosine",
+      "query_id": 25000,
+      "method": "bounded_heap",
+      "latency_ms_runs": [
+        223.5250000085216,
+        226.02820000611246,
+        224.0666000143392
+      ],
+      "median_latency_ms": 224.0666000143392,
+      "exact_top_k_match": true,
+      "recall_at_10": 1.0
+    },
+    {
+      "metric": "cosine",
+      "query_id": 50000,
+      "method": "full_sort",
+      "latency_ms_runs": [
+        301.8595999892568,
+        255.58810000075027,
+        238.22670000663493
+      ],
+      "median_latency_ms": 255.58810000075027,
+      "exact_top_k_match": true,
+      "recall_at_10": 1.0
+    },
+    {
+      "metric": "cosine",
+      "query_id": 50000,
+      "method": "bounded_heap",
+      "latency_ms_runs": [
+        183.94509999779984,
+        188.96549999772105,
+        189.98719999217428
+      ],
+      "median_latency_ms": 188.96549999772105,
+      "exact_top_k_match": true,
+      "recall_at_10": 1.0
+    },
+    {
+      "metric": "cosine",
+      "query_id": 74999,
+      "method": "full_sort",
+      "latency_ms_runs": [
+        285.2238999912515,
+        282.9968000005465,
+        283.9199999871198
+      ],
+      "median_latency_ms": 283.9199999871198,
+      "exact_top_k_match": true,
+      "recall_at_10": 1.0
+    },
+    {
+      "metric": "cosine",
+      "query_id": 74999,
+      "method": "bounded_heap",
+      "latency_ms_runs": [
+        193.5920999967493,
+        199.5193000038853,
+        195.73820001096465
+      ],
+      "median_latency_ms": 195.73820001096465,
+      "exact_top_k_match": true,
+      "recall_at_10": 1.0
+    },
+    {
+      "metric": "cosine",
+      "query_id": 99999,
+      "method": "full_sort",
+      "latency_ms_runs": [
+        230.4230000008829,
+        216.85689999139868,
+        226.17429999809247
+      ],
+      "median_latency_ms": 226.17429999809247,
+      "exact_top_k_match": true,
+      "recall_at_10": 1.0
+    },
+    {
+      "metric": "cosine",
+      "query_id": 99999,
+      "method": "bounded_heap",
+      "latency_ms_runs": [
+        159.44560000207275,
+        159.35780000290833,
+        153.71289999166038
+      ],
+      "median_latency_ms": 159.35780000290833,
+      "exact_top_k_match": true,
+      "recall_at_10": 1.0
+    }
+  ]
+}
