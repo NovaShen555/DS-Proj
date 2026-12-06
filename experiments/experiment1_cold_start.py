@@ -123,9 +123,38 @@ def full_sort(catalog: list[tuple[int, ...]], query_id: int, metric: str, k: int
     return scores[:k]
 
 
+def _heap_push(heap: list[tuple[float, int, int]], value: tuple[float, int, int]) -> None:
+    """Insert into a min-heap implemented only with a Python list."""
+    index = len(heap)
+    heap.append(value)
+    while index:
+        parent = (index - 1) // 2
+        if heap[parent] <= value:
+            break
+        heap[index] = heap[parent]
+        index = parent
+    heap[index] = value
+
+
+def _heap_replace_min(heap: list[tuple[float, int, int]], value: tuple[float, int, int]) -> None:
+    """Replace the least preferred candidate and restore the min-heap."""
+    heap[0] = value
+    index = 0
+    size = len(heap)
+    while True:
+        left = index * 2 + 1
+        if left >= size:
+            break
+        right = left + 1
+        child = right if right < size and heap[right] < heap[left] else left
+        if heap[index] <= heap[child]:
+            break
+        heap[index], heap[child] = heap[child], heap[index]
+        index = child
+
+
 def heap_top_k(catalog: list[tuple[int, ...]], query_id: int, metric: str, k: int) -> list[tuple[int, float]]:
     """Keep only the best k candidates; priority breaks ties by lower item id."""
-    import heapq
     query = catalog[query_id]
     heap: list[tuple[float, int, int]] = []
     for item_id, item in enumerate(catalog):
@@ -134,9 +163,9 @@ def heap_top_k(catalog: list[tuple[int, ...]], query_id: int, metric: str, k: in
         score = similarity(metric, query, item)
         candidate = (score, -item_id, item_id)
         if len(heap) < k:
-            heapq.heappush(heap, candidate)
+            _heap_push(heap, candidate)
         elif candidate[:2] > heap[0][:2]:
-            heapq.heapreplace(heap, candidate)
+            _heap_replace_min(heap, candidate)
     return [(item_id, score) for score, _, item_id in
             sorted(heap, key=lambda entry: (-entry[0], entry[2]))]
 
@@ -240,8 +269,9 @@ def main() -> None:
                            "nnz_min": min(nnz), "nnz_max": max(nnz),
                            "nnz_mean": statistics.mean(nnz), "density_mean": statistics.mean(nnz) / args.dimensions,
                            "k": args.k, "queries": query_ids, "repeats_per_query_method": args.repeats,
-                           "random_seed": args.seed, "storage": "tuple of sorted integer dimension IDs",
-                           "algorithm_dependencies": "Python standard library only"},
+                           "random_seed": args.seed, "storage": "list of tuples of sorted integer dimension IDs",
+                           "top_k_structure": "manually implemented binary min-heap using a list",
+                           "algorithm_dependencies": "Python standard library only; no heapq or numerical packages"},
         "memory": {"before_catalog": memory_before, "after_catalog": memory_after,
                    "catalog_working_set_delta_mb": memory_after["working_set_mb"] - memory_before["working_set_mb"],
                    "after_experiments": memory_after_experiments, "limit_mb": 8192},
