@@ -140,7 +140,7 @@ def render_pdf(source: str, body_font: str | None, bold_font: str | None) -> Non
             canvas.setFont("BodyCN", 8)
             canvas.setFillColor(muted)
             canvas.drawString(54, height - 31, "数据结构与算法课程项目  /  实时推荐引擎调研")
-            canvas.drawString(54, 30, "调研与实验设计  ·  2026-12-06")
+            canvas.drawString(54, 30, "调研与实验设计  ·  2026-10-01")
             canvas.drawRightString(width - 54, 30, str(doc.page))
         else:
             canvas.setFillColor(teal)
@@ -156,7 +156,7 @@ def render_pdf(source: str, body_font: str | None, bold_font: str | None) -> Non
     story = [Spacer(1, 68), Paragraph("亿级流量<br/>实时推荐引擎", styles["cover"]),
              Paragraph("课程项目调研报告", styles["subtitle"]), Spacer(1, 18),
              Paragraph("从稀疏向量与安全剪枝，到多路召回、分布式 Top-K 和 ANN 检索", styles["subtitle"]),
-             Spacer(1, 42), Paragraph("数据结构与算法课程项目<br/>调研日期：2026年12月6日", styles["body"]),
+             Spacer(1, 42), Paragraph("数据结构与算法课程项目<br/>调研日期：2026年10月1日", styles["body"]),
              Spacer(1, 15), Paragraph("依据戴波2026年3月课程课件，结合原始论文、官方文档与公开数据发布页。", styles["small"]),
              Paragraph("本报告为调研与实验设计；性能数字区分课件目标、理论估算和建议口径，不代表已完成实测。", styles["small"]),
              PageBreak(), Paragraph("阅读导航", styles["h1"])]
